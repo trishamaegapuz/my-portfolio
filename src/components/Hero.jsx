@@ -520,7 +520,7 @@ export default function Hero() {
               <div className="mx-4 min-h-0 flex-1 overflow-hidden rounded-lg border border-white/10 bg-white sm:mx-5">
                 <iframe
                   key={resumeType}
-                  src={resumeType === "creative" ? "/Trisha Mae B. Gapuz-Creative.pdf" : "/public/Trisha Mae B. Gapuz-ATS.pdf"}
+                  src={resumeType === "creative" ? "/Trisha Mae B. Gapuz-Creative.pdf" : "/Trisha Mae B. Gapuz-ATS.pdf"}
                   title={resumeType === "creative" ? "Creative resume preview" : "ATS resume sample preview"}
                   className="h-[min(52vh,520px)] min-h-[260px] w-full bg-white"
                 />
@@ -528,7 +528,7 @@ export default function Hero() {
 
               <div className="grid grid-cols-1 gap-2 px-4 pb-4 pt-3 sm:grid-cols-2 sm:px-5">
                 <a
-                  href={resumeType === "creative" ? "/Trisha Mae B. Gapuz-Creative.pdf" : "/public/Trisha Mae B. Gapuz-ATS.pdf"}
+                  href={resumeType === "creative" ? "/Trisha Mae B. Gapuz-Creative.pdf" : "/Trisha Mae B. Gapuz-ATS.pdf"}
                   download={resumeType === "creative" ? "creative.pdf" : "ATS.pdf"}
                   className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-violet-500 to-indigo-500 px-4 py-2.5 text-sm font-bold text-white transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
                 >
@@ -537,7 +537,7 @@ export default function Hero() {
                 </a>
                 {resumeType === "creative" ? (
                   <a
-                    href="/creative.pdf"
+                    href="/Trisha Mae B. Gapuz-Creative.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-violet-300/25 bg-white/[0.04] px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-cyan-300/50 hover:bg-cyan-300/[0.06] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
@@ -547,7 +547,7 @@ export default function Hero() {
                   </a>
                 ) : (
                   <a
-                    href="/ATS.pdf"
+                    href="/Trisha Mae B. Gapuz-ATS.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-violet-300/25 bg-white/[0.04] px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-cyan-300/50 hover:bg-cyan-300/[0.06] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
