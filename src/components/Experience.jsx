@@ -76,6 +76,99 @@ const experiences = [
   },
 ];
 
+const capstoneExperiences = [
+  {
+    id: 8,
+    title: "Capstone Defense Team Photo",
+    category: "CAPSTONE DEFENSE",
+    date: "Capstone project defense",
+    image: "/capstone-defended-1.jpg",
+    description:
+      "A team photo after presenting our capstone project, marking an important milestone in our academic journey.",
+  },
+  {
+    id: 9,
+    title: "Capstone Project Defended",
+    category: "DEFENSE MILESTONE",
+    date: "Capstone project defense",
+    image: "/capstone-defended-2.jpg",
+    description:
+      "Celebrating the successful defense of our capstone project with our team and faculty members.",
+  },
+  {
+    id: 10,
+    title: "Celebrating Our Capstone Defense",
+    category: "TEAM ACHIEVEMENT",
+    date: "Capstone project defense",
+    image: "/capstone-defended-3.jpg",
+    description:
+      "Another memorable team photo after completing our capstone project presentation and defense.",
+  },
+  {
+    id: 11,
+    title: "Live System Demonstration",
+    category: "SYSTEM DEMONSTRATION",
+    date: "Capstone project defense",
+    image: "/capstone-defended-4.jpg",
+    description:
+      "Demonstrating our developed system to the evaluators as part of the capstone defense.",
+  },
+  {
+    id: 12,
+    title: "Presenting Our Capstone Project",
+    category: "PROJECT PRESENTATION",
+    date: "Capstone project defense",
+    image: "/capstone-defended-5.jpg",
+    description:
+      "Presenting our project and responding to questions during the capstone evaluation.",
+  },
+];
+
+const proposalCapstoneOneExperiences = [
+  {
+    id: 13,
+    title: "Budget Proposal Presentation",
+    category: "PROPOSAL PRESENTATION",
+    date: "Project proposal presentation",
+    image: "/proposal-capstone1-1.jpg",
+    description:
+      "Presenting our proposed project and explaining its goals, scope, and planned solution as part of our academic project journey.",
+  },
+  {
+    id: 14,
+    title: "Capstone 1 Presentation",
+    category: "CAPSTONE 1",
+    date: "Capstone 1 presentation",
+    image: "/proposal-capstone1-2.jpg",
+    description:
+      "Sharing our Capstone 1 work with our evaluators and presenting the ideas and documentation behind our project.",
+  },
+  {
+    id: 15,
+    title: "Capstone 1 Team Photo",
+    category: "TEAM PRESENTATION",
+    date: "Capstone 1 presentation",
+    image: "/proposal-capstone1-3.jpg",
+    description:
+      "A memorable team photo from our proposal and Capstone 1 presentation experience.",
+  },
+  {
+    id: 16,
+    title: "Presenting Our Proposed System",
+    category: "PROJECT PRESENTATION",
+    date: "Proposal and Capstone 1 presentation",
+    image: "/proposal-capstone1-4.jpg",
+    description:
+      "A presentation moment with our project title displayed, capturing our team's preparation and progress during the proposal and Capstone 1 stage.",
+  },
+];
+
+const allExperiences = [
+  ...experiences,
+  ...capstoneExperiences,
+  ...proposalCapstoneOneExperiences,
+];
+
 function ExperienceImage({ src, alt, className = "" }) {
   const [hasError, setHasError] = useState(false);
 
@@ -111,9 +204,9 @@ function ExperienceImage({ src, alt, className = "" }) {
   );
 }
 
-function ExperienceCard({ item, onOpen }) {
+function ExperienceCard({ item, onOpen, compact = false }) {
   return (
-    <article className="group w-[82vw] max-w-[340px] shrink-0 snap-start overflow-hidden rounded-2xl border border-white/10 bg-[#10182b] shadow-lg shadow-black/20 transition-all duration-500 hover:-translate-y-2 hover:border-violet-300/40 hover:shadow-xl hover:shadow-violet-950/20 sm:w-[310px] lg:w-[330px]">
+    <article className={`group ${compact ? "w-full max-w-none" : "w-[82vw] max-w-[340px] shrink-0 snap-start sm:w-[310px] lg:w-[330px]"} overflow-hidden rounded-2xl border border-white/10 bg-[#10182b] shadow-lg shadow-black/20 transition-all duration-500 hover:-translate-y-2 hover:border-violet-300/40 hover:shadow-xl hover:shadow-violet-950/20`}>
       <button
         type="button"
         onClick={() => onOpen(item)}
@@ -179,7 +272,11 @@ function ExperienceCard({ item, onOpen }) {
 
 export default function Experience() {
   const carouselRef = useRef(null);
+  const capstoneCarouselRef = useRef(null);
+  const proposalCarouselRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [capstoneActiveIndex, setCapstoneActiveIndex] = useState(0);
+  const [proposalActiveIndex, setProposalActiveIndex] = useState(0);
   const [showAll, setShowAll] = useState(false);
   const [selectedExperience, setSelectedExperience] = useState(null);
 
@@ -197,6 +294,104 @@ export default function Experience() {
     carousel.scrollBy({
       left: direction * (cardWidth + gap),
       behavior: "smooth",
+    });
+  };
+
+  const scrollCapstoneCarousel = (direction) => {
+    const carousel = capstoneCarouselRef.current;
+    if (!carousel) return;
+
+    const firstCard = carousel.firstElementChild;
+    const cardWidth = firstCard
+      ? firstCard.getBoundingClientRect().width
+      : 300;
+    const gap = 24;
+
+    carousel.scrollBy({
+      left: direction * (cardWidth + gap),
+      behavior: "smooth",
+    });
+  };
+
+  const handleCapstoneCarouselScroll = () => {
+    const carousel = capstoneCarouselRef.current;
+    if (!carousel) return;
+
+    const cards = Array.from(carousel.children);
+    if (!cards.length) return;
+
+    const containerLeft = carousel.getBoundingClientRect().left;
+    let closestIndex = 0;
+    let closestDistance = Infinity;
+
+    cards.forEach((card, index) => {
+      const distance = Math.abs(
+        card.getBoundingClientRect().left - containerLeft
+      );
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestIndex = index;
+      }
+    });
+
+    setCapstoneActiveIndex(closestIndex);
+  };
+
+  const goToCapstoneExperience = (index) => {
+    const card = capstoneCarouselRef.current?.children[index];
+    card?.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest",
+      inline: "start",
+    });
+  };
+
+  const scrollProposalCarousel = (direction) => {
+    const carousel = proposalCarouselRef.current;
+    if (!carousel) return;
+
+    const firstCard = carousel.firstElementChild;
+    const cardWidth = firstCard
+      ? firstCard.getBoundingClientRect().width
+      : 300;
+    const gap = 24;
+
+    carousel.scrollBy({
+      left: direction * (cardWidth + gap),
+      behavior: "smooth",
+    });
+  };
+
+  const handleProposalCarouselScroll = () => {
+    const carousel = proposalCarouselRef.current;
+    if (!carousel) return;
+
+    const cards = Array.from(carousel.children);
+    if (!cards.length) return;
+
+    const containerLeft = carousel.getBoundingClientRect().left;
+    let closestIndex = 0;
+    let closestDistance = Infinity;
+
+    cards.forEach((card, index) => {
+      const distance = Math.abs(
+        card.getBoundingClientRect().left - containerLeft
+      );
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestIndex = index;
+      }
+    });
+
+    setProposalActiveIndex(closestIndex);
+  };
+
+  const goToProposalExperience = (index) => {
+    const card = proposalCarouselRef.current?.children[index];
+    card?.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest",
+      inline: "start",
     });
   };
 
@@ -244,21 +439,21 @@ export default function Experience() {
         return;
       }
 
-      const currentIndex = experiences.findIndex(
+      const currentIndex = allExperiences.findIndex(
         (item) => item.id === selectedExperience.id
       );
 
       if (event.key === "ArrowLeft") {
         setSelectedExperience(
-          experiences[
-            (currentIndex - 1 + experiences.length) % experiences.length
+          allExperiences[
+            (currentIndex - 1 + allExperiences.length) % allExperiences.length
           ]
         );
       }
 
       if (event.key === "ArrowRight") {
         setSelectedExperience(
-          experiences[(currentIndex + 1) % experiences.length]
+          allExperiences[(currentIndex + 1) % allExperiences.length]
         );
       }
     };
@@ -317,6 +512,34 @@ export default function Experience() {
             </p>
           </div>
 
+          <style>{`
+            @keyframes provincial-title-sway {
+              0% { transform: translateX(-12px); }
+              100% { transform: translateX(12px); }
+            }
+
+            .provincial-title-animation {
+              animation: provincial-title-sway 3.5s ease-in-out infinite alternate;
+              will-change: transform;
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+              .provincial-title-animation {
+                animation: none !important;
+              }
+            }
+          `}</style>
+
+        </div>
+
+        {!showAll ? (
+          <>
+          <div className="mt-2 mb-8 overflow-hidden text-center" data-aos="fade-up">
+            <h3 className="provincial-title-animation inline-block bg-gradient-to-r from-violet-300 via-fuchsia-200 to-cyan-300 bg-clip-text text-lg font-extrabold uppercase tracking-[0.12em] text-transparent sm:text-2xl">
+              Provincial Pitching Competition
+            </h3>
+          </div>
+
           {!showAll && (
             <div className="flex items-center justify-center gap-3">
               <button
@@ -338,10 +561,7 @@ export default function Experience() {
               </button>
             </div>
           )}
-        </div>
 
-                {!showAll ? (
-          <>
             <div
               ref={carouselRef}
               onScroll={handleCarouselScroll}
@@ -379,36 +599,170 @@ export default function Experience() {
                 Swipe or use the arrows to explore
               </p>
             </div>
+
+        <section className="mt-20 w-full" aria-labelledby="capstone-gallery-heading">
+          <div className="mb-8 overflow-hidden text-center" data-aos="fade-up">
+            <h3
+              id="capstone-gallery-heading"
+              className="provincial-title-animation inline-block bg-gradient-to-r from-violet-300 via-fuchsia-200 to-cyan-300 bg-clip-text text-xl font-extrabold uppercase tracking-[0.10em] text-transparent sm:text-3xl"
+            >
+              Capstone Defended Presentation
+            </h3>
+            <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base">
+              Moments from our capstone project defense, including our team photos,
+              presentation, and live system demonstration.
+            </p>
+          </div>
+
+          <div className="mt-6 flex items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => scrollCapstoneCarousel(-1)}
+              aria-label="Previous capstone photo"
+              className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-slate-200 transition hover:border-violet-300/40 hover:bg-violet-400/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+            >
+              <FiChevronLeft size={21} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollCapstoneCarousel(1)}
+              aria-label="Next capstone photo"
+              className="flex h-11 w-11 items-center justify-center rounded-xl border border-violet-300/25 bg-violet-400/[0.10] text-violet-100 transition hover:border-cyan-300/40 hover:bg-cyan-300/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+            >
+              <FiChevronRight size={21} aria-hidden="true" />
+            </button>
+          </div>
+
+          <div
+            ref={capstoneCarouselRef}
+            onScroll={handleCapstoneCarouselScroll}
+            className="mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-6"
+            data-aos="fade-up"
+          >
+            {capstoneExperiences.map((item) => (
+              <ExperienceCard
+                key={item.id}
+                item={item}
+                onOpen={setSelectedExperience}
+              />
+            ))}
+          </div>
+
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-2">
+              {capstoneExperiences.map((item, index) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => goToCapstoneExperience(index)}
+                  aria-label={`Go to capstone photo ${index + 1}`}
+                  aria-current={capstoneActiveIndex === index ? "true" : undefined}
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    capstoneActiveIndex === index
+                      ? "w-8 bg-gradient-to-r from-violet-400 to-cyan-300"
+                      : "w-2 bg-slate-600 hover:bg-slate-400"
+                  }`}
+                />
+              ))}
+            </div>
+            <p className="text-xs text-slate-500">
+              Swipe or use the arrows to explore
+            </p>
+          </div>
+        </section>
+
+        <section
+          className="mt-20 w-full"
+          aria-labelledby="proposal-capstone1-heading"
+        >
+          <div className="mb-8 overflow-hidden text-center" data-aos="fade-up">
+            <h3
+              id="proposal-capstone1-heading"
+              className="provincial-title-animation inline-block bg-gradient-to-r from-violet-300 via-fuchsia-200 to-cyan-300 bg-clip-text text-xl font-extrabold uppercase tracking-[0.10em] text-transparent sm:text-3xl"
+            >
+              Proposal &amp; Capstone 1 Presentation
+            </h3>
+            <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base">
+              Highlights from our project proposal and Capstone 1 presentation,
+              including our team preparation and presentation moments.
+            </p>
+          </div>
+
+          <div className="mt-6 flex items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => scrollProposalCarousel(-1)}
+              aria-label="Previous proposal and Capstone 1 photo"
+              className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-slate-200 transition hover:border-violet-300/40 hover:bg-violet-400/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+            >
+              <FiChevronLeft size={21} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollProposalCarousel(1)}
+              aria-label="Next proposal and Capstone 1 photo"
+              className="flex h-11 w-11 items-center justify-center rounded-xl border border-violet-300/25 bg-violet-400/[0.10] text-violet-100 transition hover:border-cyan-300/40 hover:bg-cyan-300/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+            >
+              <FiChevronRight size={21} aria-hidden="true" />
+            </button>
+          </div>
+
+          <div
+            ref={proposalCarouselRef}
+            onScroll={handleProposalCarouselScroll}
+            className="mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-6"
+            data-aos="fade-up"
+          >
+            {proposalCapstoneOneExperiences.map((item) => (
+              <ExperienceCard
+                key={item.id}
+                item={item}
+                onOpen={setSelectedExperience}
+              />
+            ))}
+          </div>
+
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-2">
+              {proposalCapstoneOneExperiences.map((item, index) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => goToProposalExperience(index)}
+                  aria-label={`Go to proposal and Capstone 1 photo ${index + 1}`}
+                  aria-current={proposalActiveIndex === index ? "true" : undefined}
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    proposalActiveIndex === index
+                      ? "w-8 bg-gradient-to-r from-violet-400 to-cyan-300"
+                      : "w-2 bg-slate-600 hover:bg-slate-400"
+                  }`}
+                />
+              ))}
+            </div>
+            <p className="text-xs text-slate-500">
+              Swipe or use the arrows to explore
+            </p>
+          </div>
+        </section>
           </>
         ) : (
-          <div className="mt-10 grid items-stretch gap-6 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
-            {experiences.map((item, index) => (
-              <div
-                key={item.id}
-                data-aos="fade-up"
-                data-aos-delay={index * 80}
-              >
-                <ExperienceCard
-                  item={item}
-                  onOpen={setSelectedExperience}
-                />
+          <div className="mt-12 grid items-stretch gap-6 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+            {allExperiences.map((item, index) => (
+              <div key={item.id} data-aos="fade-up" data-aos-delay={Math.min(index * 40, 240)}>
+                <ExperienceCard item={item} onOpen={setSelectedExperience} compact />
               </div>
             ))}
           </div>
         )}
 
-        <div className="mt-9 flex justify-center" data-aos="fade-up">
+        <div className="mt-12 flex justify-center" data-aos="fade-up">
           <button
             type="button"
             onClick={() => setShowAll((current) => !current)}
             className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.025] px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-violet-300/35 hover:bg-violet-400/[0.06] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
           >
-            {showAll ? "Show Carousel" : "See All Experiences"}
-            {showAll ? (
-              <FiArrowLeft aria-hidden="true" />
-            ) : (
-              <FiArrowRight aria-hidden="true" />
-            )}
+            {showAll ? "Show Featured Galleries" : "See All Experiences"}
+            {showAll ? <FiArrowLeft aria-hidden="true" /> : <FiArrowRight aria-hidden="true" />}
           </button>
         </div>
       </div>
@@ -478,13 +832,13 @@ export default function Experience() {
                 <button
                   type="button"
                   onClick={() => {
-                    const currentIndex = experiences.findIndex(
+                    const currentIndex = allExperiences.findIndex(
                       (item) => item.id === selectedExperience.id
                     );
 
                     setSelectedExperience(
-                      experiences[
-                        (currentIndex + 1) % experiences.length
+                      allExperiences[
+                        (currentIndex + 1) % allExperiences.length
                       ]
                     );
                   }}

@@ -14,19 +14,7 @@ const projects = [
     image: "/bmas.png",
     imageLabel: "BMAS",
     technologies: ["React", "Node.js", "Express", "PostgreSQL", "Vercel"],
-    liveUrl: "https://budget-monitoring-and-allocation-system-6wyuz5ccg.vercel.app/",
-    githubUrl: "",
-    featured: true,
-  },
-  {
-    title: "ReUse Connect",
-    category: "Web Application",
-    description:
-      "A platform concept focused on connecting people with reusable items and encouraging reuse instead of waste. Explore the deployed application to see its current features.",
-    image: "/reuseconnect.png",
-    imageLabel: "ReUse Connect",
-    technologies: ["React", "Web Development", "Vercel"],
-    liveUrl: "https://re-use-connect-5m4mc4m73-trishamaegapuzs-projects.vercel.app/login",
+    liveUrl: "https://budget-monitoring-and-allocation-system-93ova9lty.vercel.app/",
     githubUrl: "",
     featured: true,
   },
@@ -161,7 +149,7 @@ export default function Projects() {
         className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-transparent via-cyan-400/[0.025] to-transparent"
       />
 
-      <div className="w-full px-4 sm:px-6 lg:px-8 2xl:px-10">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 2xl:px-10">
         <div className="mx-auto w-full max-w-5xl text-center" data-aos="fade-up">
           <span className="section-kicker">
             <FiCode aria-hidden="true" />
@@ -181,7 +169,7 @@ export default function Projects() {
           </p>
         </div>
 
-        <div className="mt-12 grid items-stretch gap-6 sm:mt-14 md:grid-cols-2 2xl:grid-cols-4">
+        <div className="mt-12 grid grid-cols-1 items-stretch gap-6 sm:mt-14 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((project, index) => (
             <ProjectCard key={project.title} project={project} index={index} />
           ))}

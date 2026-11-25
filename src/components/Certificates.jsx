@@ -43,6 +43,27 @@ const certificates = [
     description:
       "Certificate recognizing completion of Security Operations Fundamentals.",
   },
+  {
+    title: "Fortinet NSE 2 Certified in Cybersecurity",
+    issuer: "Fortinet Training Institute",
+    image: "/fortinet-nse-2.png",
+    description:
+      "Certification recognizing achievement of Fortinet NSE 2 Certified in Cybersecurity. Achieved on November 3, 2026.",
+  },
+  {
+    title: "Second Place – Abra Provincial Pitching Competition",
+    issuer: "Department of Science and Technology (DOST) – Abra / iHub Innovation Hub",
+    image: "/abra-provincial-pitching-second-place.jpg",
+    description:
+      "Certificate of Recognition for winning Second Place in the Smart Governance Thematic Area during the Cordi-Inspire Innovation Challenge: Abra Provincial Pitching Competition, held on October 14, 2026.",
+  },
+  {
+    title: "Abra Provincial Pitching Competition – Participation",
+    issuer: "Department of Science and Technology (DOST) – Abra / iHub Innovation Hub",
+    image: "/abra-provincial-pitching-participation.jpg",
+    description:
+      "Certificate of Participation awarded to Team Budget Monitoring in recognition of active participation in the Cordi-Inspire Innovation Challenge: Abra Provincial Pitching Competition, Smart Governance Thematic Area, held on October 14, 2026.",
+  },
 ];
 
 export default function Certificates() {
